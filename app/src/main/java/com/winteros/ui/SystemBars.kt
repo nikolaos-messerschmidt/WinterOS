@@ -12,6 +12,8 @@ object SystemBars {
     @Suppress("DEPRECATION")
     fun setup(activity: Activity, darkTheme: Boolean) {
         val window = activity.window
+        // Force DecorView creation: insetsController throws an NPE without it on some devices.
+        window.decorView
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
             val mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
