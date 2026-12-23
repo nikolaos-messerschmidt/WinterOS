@@ -93,4 +93,6 @@
 
     <string name="cd_settings">Sozlamalar</string>
     <string name="cd_back">Orqaga</string>
+    <string name="sw_touch_fix">Sensor tuzatish</string>
+    <string name="sw_touch_fix_desc">Bosishlar o‘tishi uchun qorni biroz shaffofroq qiladi.</string>
 </resources>

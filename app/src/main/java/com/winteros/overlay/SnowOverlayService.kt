@@ -174,6 +174,8 @@ class SnowOverlayService : Service(), SensorEventListener {
         }
     }
 
+    private fun touchAlpha(): Float = if (settings.touchFix) 0.8f else 1f
+
     private fun overlayParams(): WindowManager.LayoutParams {
         val flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or      // taps pass straight through
@@ -189,6 +191,7 @@ class SnowOverlayService : Service(), SensorEventListener {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            alpha = touchAlpha()
             title = "WinterOS snow"
             if (Build.VERSION.SDK_INT >= 28) {
                 layoutInDisplayCutoutMode =
@@ -204,6 +207,13 @@ class SnowOverlayService : Service(), SensorEventListener {
         val view = snowView ?: return
         val config = settings.toSnowConfig(powerManager.isPowerSaveMode)
         view.applyConfig(config)
+
+        (view.layoutParams as? WindowManager.LayoutParams)?.let {
+            if (it.alpha != touchAlpha()) {
+                it.alpha = touchAlpha()
+                windowManager.updateViewLayout(view, it)
+            }
+        }
 
         val paused = settings.paused
         if (paused != hidden) {

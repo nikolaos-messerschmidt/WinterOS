@@ -367,7 +367,11 @@ class MainActivity : Activity() {
             IconKind.BATTERY, getString(R.string.sw_battery), getString(R.string.sw_battery_desc), settings.batterySaving
         ) { settings.batterySaving = it; applyToPreview(); refreshMotionRow() }
 
-        for ((index, row) in listOf(motionRow, perf, battery).withIndex()) {
+        val touch = ui.switchRow(
+            IconKind.BOLT, getString(R.string.sw_touch_fix), getString(R.string.sw_touch_fix_desc), settings.touchFix
+        ) { settings.touchFix = it }
+
+        for ((index, row) in listOf(motionRow, perf, battery, touch).withIndex()) {
             card.addView(row.root, LinearLayout.LayoutParams(-1, -2).apply { topMargin = ui.dp(if (index == 0) 16 else 18) })
         }
         refreshMotionRow()

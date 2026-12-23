@@ -103,4 +103,6 @@
     <!-- Accessibility -->
     <string name="cd_settings">Settings</string>
     <string name="cd_back">Back</string>
+    <string name="sw_touch_fix">Touch fix</string>
+    <string name="sw_touch_fix_desc">Makes the snow slightly more transparent so taps get through. Needed on some phones, e.g. Samsung.</string>
 </resources>

@@ -69,6 +69,11 @@ class WinterSettings(context: Context) {
         get() = prefs.getBoolean(KEY_BATTERY, false)
         set(value) = prefs.edit().putBoolean(KEY_BATTERY, value).apply()
 
+    /** Caps overlay opacity so Android 12+ lets touches through. On by default on Samsung only. */
+    var touchFix: Boolean
+        get() = prefs.getBoolean("touch_fix", android.os.Build.MANUFACTURER.equals("samsung", true))
+        set(value) = prefs.edit().putBoolean("touch_fix", value).apply()
+
     var autoOptimize: Boolean
         get() = prefs.getBoolean(KEY_AUTO, true)
         set(value) = prefs.edit().putBoolean(KEY_AUTO, value).apply()
